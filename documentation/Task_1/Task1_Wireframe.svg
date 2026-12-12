@@ -1,0 +1,162 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1050" viewBox="0 0 1800 1050" role="img" aria-labelledby="title description">
+  <title id="title">EventEase low-fidelity home page wireframe</title>
+  <desc id="description">Grayscale desktop and mobile EventEase home page layouts shown side by side, including navigation, hero, search, categories, event cards, and footer.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #222; }
+      .page-title { font-size: 30px; font-weight: 700; }
+      .panel-title { font-size: 23px; font-weight: 700; }
+      .label { font-size: 17px; font-weight: 700; }
+      .body { font-size: 15px; }
+      .small { font-size: 13px; }
+      .outline { fill: #fff; stroke: #555; stroke-width: 2; }
+      .muted { fill: #e6e6e6; stroke: #666; stroke-width: 1.5; }
+      .dark { fill: #c9c9c9; stroke: #555; stroke-width: 1.5; }
+      .line { stroke: #777; stroke-width: 1.5; }
+      .dashed { fill: none; stroke: #777; stroke-width: 1.5; stroke-dasharray: 6 5; }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1050" fill="#f3f3f3"/>
+  <text x="60" y="55" class="page-title">EventEase — Home Page Wireframe</text>
+  <text x="60" y="83" class="body">Low-fidelity grayscale layout • Desktop and mobile • Sections are labeled</text>
+
+  <!-- Desktop layout -->
+  <rect x="55" y="110" width="1120" height="880" rx="10" class="outline"/>
+  <text x="80" y="148" class="panel-title">DESKTOP</text>
+  <text x="80" y="174" class="small">Wide screen layout</text>
+
+  <!-- Header and navigation -->
+  <rect x="80" y="195" width="1070" height="76" class="muted"/>
+  <text x="100" y="225" class="label">EventEase logo</text>
+  <text x="100" y="250" class="small">HEADER / BRAND</text>
+  <line x1="520" y1="213" x2="520" y2="255" class="line"/>
+  <text x="550" y="239" class="body">Home</text>
+  <text x="650" y="239" class="body">Browse Events</text>
+  <text x="815" y="239" class="body">Wishlist</text>
+  <rect x="970" y="215" width="150" height="36" rx="5" class="outline"/>
+  <text x="1001" y="238" class="small">NAVIGATION</text>
+
+  <!-- Hero -->
+  <rect x="80" y="292" width="1070" height="145" class="dark"/>
+  <text x="105" y="330" class="label">HERO / BANNER</text>
+  <text x="105" y="365" class="body">Headline introducing event discovery</text>
+  <text x="105" y="392" class="small">Short supporting message or visual area</text>
+  <rect x="890" y="318" width="225" height="92" class="dashed"/>
+  <text x="946" y="370" class="small">Banner image area</text>
+
+  <!-- Search -->
+  <text x="80" y="475" class="label">SEARCH BAR</text>
+  <rect x="80" y="489" width="1070" height="54" rx="5" class="outline"/>
+  <text x="102" y="523" class="body">Search events by name or location</text>
+  <rect x="1005" y="496" width="133" height="40" rx="4" class="dark"/>
+  <text x="1044" y="522" class="small">Search</text>
+
+  <!-- Categories -->
+  <text x="80" y="580" class="label">EVENT CATEGORY FILTERS</text>
+  <rect x="80" y="593" width="130" height="37" rx="18" class="dark"/><text x="121" y="617" class="small">All</text>
+  <rect x="224" y="593" width="150" height="37" rx="18" class="outline"/><text x="264" y="617" class="small">Music</text>
+  <rect x="388" y="593" width="150" height="37" rx="18" class="outline"/><text x="428" y="617" class="small">Arts</text>
+  <rect x="552" y="593" width="150" height="37" rx="18" class="outline"/><text x="590" y="617" class="small">Business</text>
+  <rect x="716" y="593" width="150" height="37" rx="18" class="outline"/><text x="757" y="617" class="small">Community</text>
+  <text x="900" y="617" class="small">Scrollable category options</text>
+
+  <!-- Three-column event cards -->
+  <text x="80" y="670" class="label">EVENT LIST — THREE-COLUMN CARD GRID</text>
+  <g transform="translate(80 685)">
+    <rect width="335" height="225" rx="5" class="outline"/>
+    <rect x="12" y="12" width="311" height="105" class="muted"/>
+    <text x="112" y="71" class="small">Event image</text>
+    <text x="16" y="143" class="label">Event title</text>
+    <text x="16" y="166" class="small">Date • Location</text>
+    <text x="16" y="190" class="small">Short event summary</text>
+    <rect x="235" y="174" width="84" height="34" rx="4" class="dark"/><text x="250" y="196" class="small">Details</text>
+  </g>
+  <g transform="translate(447 685)">
+    <rect width="335" height="225" rx="5" class="outline"/>
+    <rect x="12" y="12" width="311" height="105" class="muted"/>
+    <text x="112" y="71" class="small">Event image</text>
+    <text x="16" y="143" class="label">Event title</text>
+    <text x="16" y="166" class="small">Date • Location</text>
+    <text x="16" y="190" class="small">Short event summary</text>
+    <rect x="235" y="174" width="84" height="34" rx="4" class="dark"/><text x="250" y="196" class="small">Details</text>
+  </g>
+  <g transform="translate(814 685)">
+    <rect width="335" height="225" rx="5" class="outline"/>
+    <rect x="12" y="12" width="311" height="105" class="muted"/>
+    <text x="112" y="71" class="small">Event image</text>
+    <text x="16" y="143" class="label">Event title</text>
+    <text x="16" y="166" class="small">Date • Location</text>
+    <text x="16" y="190" class="small">Short event summary</text>
+    <rect x="235" y="174" width="84" height="34" rx="4" class="dark"/><text x="250" y="196" class="small">Details</text>
+  </g>
+
+  <!-- Desktop footer -->
+  <rect x="80" y="926" width="1070" height="42" class="muted"/>
+  <text x="100" y="953" class="small">FOOTER — Site links • Contact • Copyright</text>
+
+  <!-- Mobile layout -->
+  <rect x="1210" y="110" width="535" height="880" rx="10" class="outline"/>
+  <text x="1235" y="148" class="panel-title">MOBILE</text>
+  <text x="1235" y="174" class="small">Narrow screen layout</text>
+
+  <!-- Mobile header -->
+  <rect x="1235" y="195" width="485" height="58" class="muted"/>
+  <text x="1252" y="230" class="label">EventEase</text>
+  <line x1="1640" y1="209" x2="1700" y2="209" class="line"/>
+  <line x1="1640" y1="223" x2="1700" y2="223" class="line"/>
+  <line x1="1640" y1="237" x2="1700" y2="237" class="line"/>
+  <text x="1580" y="270" class="small">MOBILE NAVIGATION / MENU</text>
+
+  <!-- Mobile hero -->
+  <rect x="1235" y="282" width="485" height="105" class="dark"/>
+  <text x="1253" y="316" class="label">HERO / BANNER</text>
+  <text x="1253" y="341" class="small">Discover events near you</text>
+  <text x="1253" y="365" class="small">Supporting message</text>
+
+  <!-- Mobile search -->
+  <text x="1235" y="416" class="label">SEARCH BAR</text>
+  <rect x="1235" y="429" width="485" height="43" rx="5" class="outline"/>
+  <text x="1250" y="456" class="small">Search events...</text>
+  <rect x="1648" y="434" width="64" height="33" rx="4" class="dark"/>
+  <text x="1663" y="456" class="small">Go</text>
+
+  <!-- Mobile filters -->
+  <text x="1235" y="503" class="label">CATEGORY FILTERS</text>
+  <rect x="1235" y="514" width="90" height="32" rx="16" class="dark"/><text x="1262" y="535" class="small">All</text>
+  <rect x="1335" y="514" width="100" height="32" rx="16" class="outline"/><text x="1361" y="535" class="small">Music</text>
+  <rect x="1445" y="514" width="100" height="32" rx="16" class="outline"/><text x="1472" y="535" class="small">Arts</text>
+  <rect x="1555" y="514" width="150" height="32" rx="16" class="outline"/><text x="1574" y="535" class="small">More categories</text>
+
+  <!-- Mobile single-column cards -->
+  <text x="1235" y="577" class="label">EVENT LIST — SINGLE COLUMN</text>
+  <g transform="translate(1235 589)">
+    <rect width="485" height="88" rx="5" class="outline"/>
+    <rect x="10" y="10" width="105" height="68" class="muted"/>
+    <text x="28" y="49" class="small">Image</text>
+    <text x="128" y="31" class="label">Event title</text>
+    <text x="128" y="52" class="small">Date • Location</text>
+    <text x="128" y="71" class="small">Short summary</text>
+  </g>
+  <g transform="translate(1235 686)">
+    <rect width="485" height="88" rx="5" class="outline"/>
+    <rect x="10" y="10" width="105" height="68" class="muted"/>
+    <text x="28" y="49" class="small">Image</text>
+    <text x="128" y="31" class="label">Event title</text>
+    <text x="128" y="52" class="small">Date • Location</text>
+    <text x="128" y="71" class="small">Short summary</text>
+  </g>
+  <g transform="translate(1235 783)">
+    <rect width="485" height="88" rx="5" class="outline"/>
+    <rect x="10" y="10" width="105" height="68" class="muted"/>
+    <text x="28" y="49" class="small">Image</text>
+    <text x="128" y="31" class="label">Event title</text>
+    <text x="128" y="52" class="small">Date • Location</text>
+    <text x="128" y="71" class="small">Short summary</text>
+  </g>
+
+  <!-- Mobile footer -->
+  <rect x="1235" y="891" width="485" height="77" class="muted"/>
+  <text x="1253" y="922" class="label">FOOTER</text>
+  <text x="1253" y="946" class="small">Site links • Contact • Copyright</text>
+</svg>
