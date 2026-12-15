@@ -1,108 +1,175 @@
 # EventEase
 
-EventEase is a responsive React event discovery and sample booking application. It helps visitors explore a curated local event catalogue, refine it with search and filters, save events, and follow a booking through to a locally stored confirmation and sample digital ticket.
+**A responsive event discovery and sample-booking experience built with React.** EventEase brings a small fictional event catalogue into one interface for browsing, searching, saving, and following a booking demonstration through to a locally generated QR ticket.
 
-> Event records are sample content. The application has no server, accounts, real inventory, payment processing, or real-world ticket validation.
+> **Assessment project, not a production ticketing service.** Event data and bookings are samples. There is no backend, user authentication, payment processing, authoritative inventory, or server-side ticket validation.
 
-## Overview
+[Project repository](https://github.com/Nithya-J-46/Eventease) · [COTPOT documentation](documentation/) · [Image credits](documentation/Event_Image_Credits.md)
 
-The project is a client-side final-year frontend assessment built around a fictional event catalogue in Chennai, Coimbatore, Bengaluru, and Hyderabad. Visitors can browse eight events, discover recommendations based on selected interests, and use a calendar, wishlist, dashboard, booking flow, and QR ticket view.
+## Project overview
 
-### Problem and objectives
+EventEase was developed as a six-task COTPOT frontend assessment. It uses eight sample events across Chennai, Coimbatore, Bengaluru, and Hyderabad. A visitor can discover events, personalize suggestions, use an interactive calendar, save favorites, submit a validated sample booking, and inspect the resulting dashboard and digital ticket.
 
-Event information can be difficult to compare when discovery, dates, location, and ticket details are scattered. EventEase brings those details into one browseable interface. Its objectives are to provide a clear discovery path, practical search and filtering, reusable responsive UI, accessible interactions, and a complete sample booking journey without implying a real transaction.
+## Problem statement
 
-## Features
+Event details are harder to compare when dates, locations, categories, venues, prices, and availability are spread across separate listings. EventEase demonstrates a single responsive interface that brings those details together and supports a clear discovery-to-ticket journey.
 
-- Home page with editorial hero, event catalogue, trending and personalized collections.
-- Search event title, description, category, city, and venue, with keyboard accessible suggestions and up to five recent searches.
-- Filter by city, category, free/paid, date range, and minimum/maximum ticket price; sort by featured order, date, or price.
-- Removable active filter chips, combined filters, result counts, invalid range messages, and a no-results state with reset action.
-- Event detail pages with description, venue, date, time, price, available seat count, similar events, wishlist control, and booking link.
-- Wishlist saved in browser localStorage.
-- Interest preferences and recommendations, plus a recently viewed collection, saved in localStorage.
-- Interactive month calendar with event markers, selected-day agenda, Today/next event shortcuts, and keyboard date navigation.
-- Booking form with required name, email format, exactly 10 numeric phone digits, integer quantity from 1–6, current local seat availability, and calculated total.
-- Confirmation page, booking ID, dashboard booking history, upcoming tickets, local booking analytics, category summaries, and spending summaries.
-- Digital ticket with a QR code containing the booking reference only, plus print and HTML download actions. The QR is a visual sample reference and does not validate admission.
-- Dark/light theme toggle. Initial theme follows the saved preference or system preference; an explicit selection is saved locally.
-- Responsive layouts, lazy loaded route pages, loading and error states, image fallback, focus styles, semantic labels, and reduced-motion handling.
+## Project objectives
+
+- Make event discovery easy to browse and refine.
+- Present relevant event facts before a sample booking.
+- Demonstrate reusable React components and responsive layouts.
+- Support interest-based discovery, saved events, and a date-based agenda.
+- Show validation, confirmation, dashboard, and QR-ticket states without implying a real transaction.
+- Include keyboard-operable controls, visible focus, and reduced-motion handling.
+
+## Key features
+
+- Editorial homepage with layered event photography and responsive navigation.
+- Search suggestions, recent searches, city/category filters, free/paid selection, date and price ranges, sorting, removable filter chips, and an empty state.
+- Interest-based recommendations and a recently viewed collection.
+- Interactive event calendar with month navigation, event markers, selected-day agenda, and keyboard date navigation.
+- Event detail pages, local wishlist, and a validated sample booking flow.
+- Browser-local booking confirmation, dashboard summaries, booking history, and monthly analytics.
+- Locally generated SVG QR digital tickets, HTML ticket download, and print styling.
+- Light and dark themes, responsive layouts, accessible labels/focus states, and reduced-motion-aware effects.
 
 ## Technology stack
 
-Versions below are the declared package ranges in `package.json` (not a claim about the exact installed patch version).
+Versions are the declared ranges from `package.json`.
 
-| Technology | Declared version | Role |
-|---|---:|---|
-| React / React DOM | `^19.3.1` | UI and component rendering |
-| React Router DOM | `^7.18.7` | Client-side routes |
-| Vite | `^8.4.0` | Development server and production bundling |
-| `@vitejs/plugin-react` | `^6.3.0` | Vite React integration |
-| `qrcode.react` | `^4.2.0` | SVG QR code on sample tickets |
-| Oxlint | `^1.94.0` | Lint command |
-| JavaScript / JSX and CSS | — | Application and styling |
-| Node.js built-in test runner | Runtime provided | Utility unit tests in `tests/` |
-
-## Architecture
-
-`src/main.jsx` mounts the application and global styles. `src/App.jsx` configures providers, React Router routes, lazy page loading, scroll-to-hash behavior, and route-level error/loading states. Shared state is split across `EventStoreContext` (events, favorites, seat overrides, bookings), `PersonalizationContext` (interests and recently viewed IDs), and `ThemeContext` (display theme). Page components compose reusable UI from `src/components/`; pure helpers live in `src/utils/`; the eight sample records live in `src/data/events.json` and are normalized by `events.js`.
-
-### Main routes
-
-| Route | Page |
+| Technology | Role |
 |---|---|
-| `/` | Home, discovery, search, calendar, and event collections |
-| `/events/:id` | Event details |
-| `/events/:id/book` | Sample booking form |
-| `/booking-confirmation/:bookingId` | Stored sample booking confirmation |
-| `/tickets/:bookingId` | Sample digital ticket and QR reference |
-| `/wishlist` | Saved events |
-| `/dashboard` | Local booking dashboard and analytics |
-| `*` | Not found page |
+| React and React DOM (`^19.3.1`) | Component-based interface |
+| React Router DOM (`^7.18.7`) | Client-side routing and lazy-loaded pages |
+| Vite (`^8.4.0`) | Development server and production bundling |
+| JavaScript / JSX and CSS | Application logic, components, and styling |
+| `qrcode.react` (`^4.2.0`) | SVG QR code for sample ticket references |
+| Oxlint (`^1.94.0`) | Static linting |
+| Node.js built-in test runner | Utility tests via `node --test` |
 
-### Search, filtering, and sorting
+## Application architecture
 
-Search matches title, description, category, city, or venue without case sensitivity. Suggestions show matching events and can be navigated with arrow keys, Enter, and Escape. Selected searches are remembered locally (up to five). City/category and other controls combine; filters cover free/paid, inclusive date ranges, and price bounds. Invalid reversed ranges are reported. Sort options are featured order, earliest/latest date, and low/high price. Each active filter can be removed as a chip, or all can be cleared. A no-match result provides a clear-all action.
+`src/main.jsx` mounts the app and global styles. `src/App.jsx` composes the theme, event-store, and personalization providers; configures React Router; lazy-loads route pages; and handles loading, errors, and hash navigation. Page components assemble shared controls and event cards from `src/components/`.
 
-### Saved and personalized data
+```mermaid
+flowchart TD
+    Browser[Browser] --> Router[React Router in App.jsx]
+    Router --> Pages[Home and route pages]
+    Pages --> Components[Reusable components]
+    Components --> State[Event, personalization, and theme contexts]
+    State --> Storage[Browser localStorage]
+    Pages --> Catalog[src/data/events.json]
+    Pages --> Helpers[src/utils]
+    Pages --> QR[Local SVG QR ticket]
+```
 
-Favorites, seat overrides, bookings, theme preference, interest preferences, recent searches, and recently viewed IDs use browser `localStorage` under `eventease-*` keys. These values belong to the current browser profile and are not synced or backed up. Storage access failures are caught so the current session can continue, but persistence then cannot be guaranteed. Recommendations match selected interests to event categories and show upcoming catalogue entries; with no interest selected, the page offers upcoming items as a starting point. Recently viewed events are capped at five.
+The event catalogue is static sample data. Favorites, bookings, local seat overrides, interests, recent searches, recently viewed IDs, and the explicit theme preference are stored in the current browser's `localStorage` profile. They are not synchronized to a server.
 
-### Booking, tickets, calendar, and dashboard
-
-The booking flow validates user-entered fields and quantity (1–6), checks the current locally stored seat count, then creates a sample booking ID and stores the booking and decremented seat override. This is client-side demonstration state, not authoritative inventory; clearing browser storage resets it. No payment is collected. The confirmation links to a ticket whose QR encodes `EVENTEASE:TICKET:1:<bookingId>` only. Print uses the browser print dialog; Download Ticket generates a standalone HTML file.
-
-The calendar groups catalogue events by local date and displays a selected-day agenda. The dashboard derives upcoming tickets, latest six bookings, six-month booking/spending summaries, category ticket counts, and saved-event count from the same browser-local data. These analytics are personal to that browser profile and are not server records.
-
-### Responsive design and accessibility
-
-The event grid is designed for one column on narrow screens, two on tablet, and three on desktop. The mobile navigation is a button-controlled menu. UI includes semantic page landmarks, associated labels, visible focus treatment, accessible status/error text, image alt text/fallbacks, calendar grid keyboard support, and reduced-motion-aware scrolling/reveal effects.
-
-## Project structure
+## Project folder structure
 
 ```text
 src/
-  assets/              Editorial and category imagery
-  components/          Navigation, event cards, filters, calendar, ticket UI
-  context/             Event store, personalization, and theme providers
-  data/                Local event records
-  pages/               Home, details, booking, ticket, wishlist, dashboard
-  styles/              Global and editorial styles
-  utils/               Formatting, calendar, analytics, ticket helpers
-tests/                 Node built-in utility tests
-public/                Public images, icons, favicon, robots.txt
-documentation/         Six COTPOT tasks, evidence, and assessment notes
+  assets/               Editorial artwork and local illustrations
+  components/           Navigation, event cards, filters, calendar, ticket UI
+  context/               Event store, personalization, and theme providers
+  data/                  Eight sample event records
+  pages/                 Home, event, booking, ticket, wishlist, dashboard routes
+  styles/                Global and editorial styles
+  utils/                 Calendar, analytics, formatting, and ticket helpers
+tests/                    Node built-in utility tests
+public/                   Event photography, icons, fallback image, site files
+documentation/
+  Task_1/                 Purpose and original/final low-fidelity wireframes
+  Task_2/                 Homepage implementation and evidence
+  Task_3/                 Search/filter implementation and evidence
+  Task_4/                 Event details, wishlist, booking and ticket evidence
+  Task_5/                 QA checklist, change log, Lighthouse report and evidence
+  Task_6/                 Final report, walkthrough, AI log and evidence
 ```
 
-## Screenshots
+## Main application routes
 
-The repository includes browser captures under `documentation/Task_5/Screenshots/` and `documentation/Task_6/Screenshots/`. These are the existing evidence files; capture fresh screenshots for newer interface states before submission if those states need visual evidence. No screenshot paths are placeholders in this section.
+| Route | Purpose |
+|---|---|
+| `/` | Homepage, event discovery, recommendations, calendar, and event listing |
+| `/events/:id` | Event details and booking entry point |
+| `/events/:id/book` | Validated sample booking form |
+| `/booking-confirmation/:bookingId` | Locally stored sample booking confirmation |
+| `/tickets/:bookingId` | Digital sample ticket and QR reference |
+| `/wishlist` | Saved events from this browser profile |
+| `/dashboard` | Local booking summary, tickets, and derived analytics |
+| `*` | Not-found page |
 
-![EventEase homepage at 1280px](documentation/Task_5/Screenshots/Homepage_1280px.png)
+## Homepage preview
 
-![EventEase homepage at 375px](documentation/Task_5/Screenshots/Homepage_375px.png)
+The homepage combines a responsive header, editorial hero, layered event-card imagery, interests, recommendations, event collections, an interactive calendar, and the event listing. Search appears in the discovery section; it is not duplicated in the hero.
 
-## Run locally
+| Desktop · 1280px | Mobile · 375px |
+|---|---|
+| ![EventEase desktop homepage](documentation/Task_2/Screenshots/Final_Task2_Homepage_1280px.png) | ![EventEase mobile homepage](documentation/Task_2/Screenshots/Final_Task2_Homepage_375px.png) |
+
+## Event discovery and advanced search
+
+Search matches event titles, descriptions, categories, cities, and venues. Suggestions support arrow-key navigation, Enter, and Escape. City, category, entry type, date range, minimum/maximum price, and sort controls can be combined. Active filters can be removed individually or cleared together; invalid ranges and no-results states have feedback.
+
+![Advanced event discovery controls](documentation/Task_3/Screenshots/Final_Task3_AdvancedFilters_1280px.png)
+
+## Personalized recommendations
+
+Interest selections are saved locally and matched to event categories. When there are no selected interests, the app offers upcoming events as a starting point. Recommendations are simple matches against the small local catalogue, not a machine-learning ranking service.
+
+![Personalized event recommendations](documentation/Task_2/Screenshots/Final_Task2_Recommendations_1280px.png)
+
+## Interactive event calendar
+
+The calendar groups sample events by local date. Visitors can navigate months, return to Today, jump to the next event date, and select a marked date to see its event agenda. Keyboard date navigation is implemented.
+
+![Interactive event calendar and selected-day agenda](documentation/Task_2/Screenshots/Final_Task2_Calendar_1280px.png)
+
+## Wishlist functionality
+
+Event cards and detail pages can toggle favorites. The wishlist is derived from saved event IDs in localStorage, so it is limited to the current browser profile and has no account sync.
+
+![Populated EventEase wishlist](documentation/Task_4/Screenshots/Final_Task4_Wishlist_1280px.png)
+
+## Event details and booking workflow
+
+Event detail pages show the event description, date, time, city, venue, sample availability, and price. The booking form validates name, email format, exactly ten numeric phone digits, integer ticket quantity from one to six, and locally stored seat limits. A valid submission creates a local booking ID and confirmation; no payment is taken.
+
+![Event details page](documentation/Task_4/Screenshots/Final_Task4_EventDetails_1280px.png)
+
+![Sample booking confirmation](documentation/Task_4/Screenshots/Final_Task4_BookingConfirmation_1280px.png)
+
+## Dashboard and analytics
+
+The dashboard derives totals, upcoming bookings, tickets, recent booking history, category summaries, and six-month booking/spending charts from locally saved sample records. Dashboard figures are personal to the browser profile and are not server records.
+
+![Dashboard with sample bookings and analytics](documentation/Task_6/Screenshots/Final_Task6_Dashboard_1280px.png)
+
+## QR digital tickets
+
+The ticket route generates a QR code locally. Its value contains the booking reference only; it is not connected to a venue scanner and does not validate admission. Ticket downloads produce standalone HTML, and print styling is available through the browser.
+
+![Sample digital ticket with locally generated QR code](documentation/Task_4/Screenshots/Final_Task4_QRDigitalTicket_1280px.png)
+
+## Dark and light themes
+
+The theme toggle switches between light and dark display modes. An explicit choice is stored in localStorage; otherwise the app uses the current saved or system preference.
+
+| Light theme | Dark theme |
+|---|---|
+| ![Light theme at 1280px](documentation/Task_5/Screenshots/Final_Task5_Theme_light_1280px.png) | ![Dark theme at 1280px](documentation/Task_5/Screenshots/Final_Task5_Theme_dark_1280px.png) |
+
+## Responsive design
+
+The layout adapts to mobile, tablet, and desktop widths. Navigation collapses to a menu on narrow screens, filter controls wrap or stack, and event cards change from one column on mobile to two on tablet and three on wider screens. The final evidence set includes 72 fresh screenshots at 375px, 768px, and 1280px across the Task_2 through Task_6 screenshot folders. The task screenshot README files enumerate the captures and note retained historical evidence.
+
+## Animations and visual enhancements
+
+The interface uses editorial typography, event photography, layered hero cards, ambient background details, card treatments, hover/focus transitions, and scroll-reveal effects. CSS and JavaScript check `prefers-reduced-motion` and disable or reduce motion-sensitive effects when requested. The QA checklist records Chrome media-query emulation; the operating-system preference itself was not changed.
+
+## Installation instructions
 
 Prerequisites: Node.js and npm.
 
@@ -110,36 +177,73 @@ Prerequisites: Node.js and npm.
 git clone https://github.com/Nithya-J-46/Eventease.git
 cd Eventease
 npm ci
+```
+
+## Run locally
+
+Start the Vite development server and open the local URL it prints:
+
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite. Useful commands:
+## Automated testing instructions
+
+The project uses Node's built-in test runner; there is no `npm test` script.
 
 ```bash
-npm run build       # production bundle in dist/
-npm run preview     # serve the production bundle locally
-npm run lint        # Oxlint
-node --test         # Node built-in utility tests
+node --test
 ```
 
-## Final testing summary
+## Production build instructions
 
-The latest QA results are recorded in the [Task 5 checklist](documentation/Task_5/Task5_Test_Checklist.md). On 15 December 2026, `npm run build` succeeded with Vite 8.4.2 (66 modules), `node --test` passed 9 tests with no failures, and `npm run lint` exited successfully with five warnings and no lint errors.
+Create a production bundle in `dist/`, then optionally serve it locally with Vite Preview:
 
-The five Oxlint warnings are all `react(only-export-components)` Fast Refresh warnings: one in `src/components/EventList.jsx`, two in `src/context/PersonalizationContext.jsx`, one in `src/context/ThemeContext.jsx`, and one in `src/context/EventStoreContext.jsx`.
+```bash
+npm run build
+npm run preview
+```
 
-Browser QA exercised booking validation and seat limits, recent-search persistence/selection/removal, keyboard focus and suggestions, labels/ARIA error alerts, reduced-motion emulation, storage failure/corrupt data, QR generation, ticket download, and print-to-PDF output. Native Chrome print preview, physical printing, and actual spoken screen-reader output remain unverified. Reduced motion was emulated in Chrome; the operating-system preference was not changed. Lighthouse measurements are documented separately in the [Task 5 Lighthouse report](documentation/Task_5/Task5_Lighthouse_Report.md).
+## Final verification results
 
-## Limitations and future work
+The commands were rerun during this README/documentation update. `npm run build` succeeded, `node --test` passed all 9 tests, and `git diff --check` passed. `npm run lint` exited successfully with 5 warnings and 0 lint errors.
 
-- Catalogue content and venue/seat data are fictional, static sample data.
-- Favorites, preferences, bookings, and seat counts exist only in local browser storage; no authentication, backend, cross-device sync, or authoritative inventory exists.
-- There is no payment gateway, actual admission validation, or secure personal-data handling. Do not enter sensitive real information.
-- Recommendations are simple category matches against the small local catalogue; some selectable categories currently have no corresponding event.
-- The repository does not specify a verified deployed website URL. The Git remote is [Nithya-J-46/Eventease](https://github.com/Nithya-J-46/Eventease).
+All five lint warnings are Oxlint `react(only-export-components)` React Fast Refresh warnings:
 
-Possible next steps include a backend with authenticated accounts and inventory transactions, a real payment and ticket validation provider, and a larger verified event catalogue with robust recommendation ranking.
+- `src/components/EventList.jsx` — 1 warning.
+- `src/context/PersonalizationContext.jsx` — 2 warnings.
+- `src/context/ThemeContext.jsx` — 1 warning.
+- `src/context/EventStoreContext.jsx` — 1 warning.
 
-## Assessment documentation
+The detailed dated manual QA results and their scope are in the [Task 5 checklist](documentation/Task_5/Task5_Test_Checklist.md). Native Chrome print preview, physical printing, and actual screen-reader speech remain unverified. The operating-system reduced-motion setting was not changed; only browser media-query emulation was checked.
 
-`documentation/` retains the six COTPOT assessment tasks: Task 1 purpose/wireframe, Task 2 homepage implementation, Task 3 search/filtering, Task 4 details and booking, Task 5 testing/change log, and Task 6 report/walkthrough. Task-specific notes and screenshot evidence status are documented in each folder.
+## Project limitations
+
+- The eight event records, event descriptions, and seat counts are sample data.
+- Bookings, favorites, seat overrides, interests, recent searches, recent views, and theme preferences use browser localStorage. They are not backed up or shared across devices.
+- There is no backend authentication, server-side booking/inventory authority, real payment gateway, or server-side ticket validation.
+- QR tickets are generated locally and are sample references, not admission credentials.
+- Recommendations are category matches over a small catalogue; some selectable interests have no matching sample event.
+- The native Chrome print-preview dialog and physical printer output have not been verified. Actual screen-reader speech has not been tested.
+- Some local artwork has no verified source metadata; see the [image credits and source status](documentation/Event_Image_Credits.md).
+
+## COTPOT assessment documentation
+
+| Task | Documentation |
+|---|---|
+| Task 1 — Website purpose and design | [Purpose](documentation/Task_1/Task1_Website_Purpose.md) · [Final implemented wireframe PNG](documentation/Task_1/Task1_Final_Wireframe.png) · [SVG](documentation/Task_1/Task1_Final_Wireframe.svg) · [PDF](documentation/Task_1/Task1_Final_Wireframe.pdf) · [Original concept wireframes](documentation/Task_1/Original_Wireframes/) |
+| Task 2 — Website layout and event cards | [Implementation notes](documentation/Task_2/Task2_Implementation_Notes.md) · [Screenshot index](documentation/Task_2/Screenshots/README.md) |
+| Task 3 — Search, filters, and sorting | [Implementation notes](documentation/Task_3/Task3_Search_Filter_Implementation_Notes.md) · [Screenshot index](documentation/Task_3/Screenshots/README.md) |
+| Task 4 — Event details, wishlist, and booking | [Implementation notes](documentation/Task_4/Task4_Event_Booking_Implementation_Notes.md) · [Screenshot index](documentation/Task_4/Screenshots/README.md) |
+| Task 5 — Testing and improvements | [Test checklist](documentation/Task_5/Task5_Test_Checklist.md) · [Change log](documentation/Task_5/Task5_Change_Log.md) · [Lighthouse report](documentation/Task_5/Task5_Lighthouse_Report.md) · [Screenshot index](documentation/Task_5/Screenshots/README.md) |
+| Task 6 — Final report and project record | [Final report (Markdown)](documentation/Task_6/Task6_Final_Report.md) · [PDF](documentation/Task_6/Task6_Final_Report.pdf) · [DOCX](documentation/Task_6/Task6_Final_Report.docx) · [Website walkthrough](documentation/Task_6/Task6_Website_Walkthrough.md) · [AI usage log](documentation/Task_6/AI_USAGE_LOG.md) · [Screenshot index](documentation/Task_6/Screenshots/README.md) |
+
+See [all assessment documentation](documentation/) and the [event image credits](documentation/Event_Image_Credits.md). Original screenshots and earlier evidence files are retained alongside the fresh `Final_` captures.
+
+## Future improvements
+
+Potential next steps include a backend with authenticated accounts, transactional seat inventory, secure booking records, a payment provider, and a real ticket-validation flow. A larger verified catalogue, event-provider integration, and richer recommendation ranking could extend discovery once those services exist.
+
+## Author information
+
+**Nithya J.** · [GitHub profile](https://github.com/Nithya-J-46) · [EventEase repository](https://github.com/Nithya-J-46/Eventease)

@@ -16,7 +16,7 @@ The confirmation route looks up the booking by ID in local browser state and sho
 
 ## Screenshot evidence
 
-The unprefixed images in `Screenshots/` are prior Task 6 captures. New `Task4_*.png` screenshots show wishlist, event details, empty-form validation, confirmation, QR ticket, and ticket print-media layout at 375px, 768px, and 1280px. The ticket print images show print CSS media, not Chrome's native print-preview dialog. The booking form was not tested for every malformed value or the seat-limit error in this capture session.
+`Screenshots/README.md` indexes the fresh `Final_Task4_*.png` captures at 375px, 768px, and 1280px for wishlist, event details, empty-form validation, confirmation, and the QR ticket. Earlier `Task4_*.png` and unprefixed captures remain unchanged. Print-media captures show the print stylesheet, not Chrome's native print-preview dialog. Actual booking-validation and ticket QA scope, including unverified limits, is recorded in `../Task_5/Task5_Test_Checklist.md`.
 
 ## Manual verification checklist
 

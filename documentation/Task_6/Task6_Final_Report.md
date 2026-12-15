@@ -24,13 +24,15 @@ The final QA round on 15 December 2026 used the running local app in Chrome 158.
 
 `npm run build` succeeded (Vite 8.4.2, 66 modules); `node --test` passed all 9 tests; `npm run lint` exited successfully with five React Fast Refresh warnings and no lint errors. The warnings are in `EventList.jsx` (one), `PersonalizationContext.jsx` (two), `ThemeContext.jsx` (one), and `EventStoreContext.jsx` (one). Native Chrome print preview, physical printing, and actual spoken screen-reader output remain unverified. Print-to-PDF produced a valid one-page ticket output, but this does not verify the native preview. Reduced motion was checked by emulating the browser media preference; the OS setting was not changed.
 
-## Screenshots
+## Screenshots and final wireframe
 
-The repository contains genuine browser captures for homepage and responsive layouts, advanced filters, suggestions, empty results, recommendations, calendar, wishlist, event details, booking validation/confirmation, dashboard, QR ticket, ticket print-media layout, and light/dark themes. The Task 1 wireframe is planning material, not a live-site screenshot. Native print preview was not captured. The task folders contain the screenshots organized by feature and viewport.
+The final screenshot refresh added 72 genuine browser captures from the current running app at 375px, 768px, and 1280px. They cover homepage, discovery controls, suggestions and empty results, recommendations, calendar, dashboard and analytics, wishlist, event details, booking states, QR tickets, and both themes. The task screenshot indexes list filenames and retained older evidence. Browser screenshots show the running application; the Task 1 wireframes are separate low-fidelity design documents.
 
-![Homepage at desktop width](Screenshots/Task6_Homepage_1280px.png)
+![Final EventEase homepage at 1280px](Screenshots/Final_Task6_Homepage_1280px.png)
 
-![Dashboard with local sample bookings](Screenshots/Task6_Dashboard_1280px.png)
+![Final dashboard with local sample bookings at 1280px](Screenshots/Final_Task6_Dashboard_1280px.png)
+
+The updated structural design is available as the [Task 1 final wireframe PNG](../Task_1/Task1_Final_Wireframe.png), [SVG](../Task_1/Task1_Final_Wireframe.svg), and [PDF](../Task_1/Task1_Final_Wireframe.pdf). The original wireframe files remain preserved as historical evidence.
 
 ## Learning and future improvements
 
@@ -40,4 +42,4 @@ Future improvements include a backend with user accounts and transactional inven
 
 ## Limitations and conclusion
 
-Event records are fictional and static. Browser-local persistence is neither secure storage nor cross-device synchronization; sample seat counts are not authoritative. The QR code is not valid admission, and no payment is processed. The project demonstrates a broad frontend journey from discovery through sample ticket presentation, while keeping those boundaries explicit. Automated build, utility tests, and lint were run for this documentation update; additional current browser evidence remains a submission task.
+Event records are fictional and static. Browser-local persistence is neither secure storage nor cross-device synchronization; sample seat counts are not authoritative. The QR code is not valid admission, and no payment is processed. The project demonstrates a broad frontend journey from discovery through sample ticket presentation, while keeping those boundaries explicit. Automated build, utility tests, and lint results are recorded above. The final responsive browser evidence is now organized in the task screenshot folders; native Chrome print preview, physical printing, and actual screen-reader speech remain unverified.

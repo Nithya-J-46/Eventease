@@ -18,7 +18,7 @@ The eight fictional event records are in `src/data/events.json`; `src/data/event
 
 ## Visual and responsive behavior
 
-Global and editorial styling is in `src/styles/global.css` and `src/styles/editorial.css`. The design uses event photography, editorial typography, card treatments, theme-aware colors, subtle decorative backgrounds, scroll reveals, and interaction transitions. The event grid is intended to display one column on mobile, two on tablet, and three on wider screens. The older Task 5 evidence contains homepage captures at 375px, 768px, and 1280px; see `../Task_5/Screenshots/`. Those files document the checked build at the time, not newly captured screenshots of every later addition.
+Global and editorial styling is in `src/styles/global.css` and `src/styles/editorial.css`. The design uses editorial typography, premium event photography, layered hero cards, theme-aware colors, subtle ambient backgrounds, scroll reveals, and interaction transitions. The event grid uses one column on mobile, two on tablet, and three on wider screens. The current responsive screenshot evidence is indexed in `Screenshots/README.md`; it includes final homepage, recommendations, and calendar captures at 375px, 768px, and 1280px.
 
 ## Accessibility details
 
@@ -26,4 +26,4 @@ The implementation uses page landmarks, heading relationships, associated form l
 
 ## Screenshot evidence
 
-`Task_2/Screenshots/` now contains live browser captures of the homepage, personalized recommendations, and calendar at 375px, 768px, and 1280px. Task 5 contains current home and theme captures at the same widths. These are browser evidence; the Task 1 wireframe remains planning material, not a screenshot of the running application.
+`Screenshots/README.md` indexes the fresh `Final_Task2_*.png` browser captures for homepage, personalized recommendations, and selected-date calendar at 375px, 768px, and 1280px. Earlier `Task2_*.png` captures remain as historical evidence. The Task 1 final wireframe is a structural design artifact, not a screenshot of the running app.

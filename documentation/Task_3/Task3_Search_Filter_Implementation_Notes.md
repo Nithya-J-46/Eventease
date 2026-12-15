@@ -18,7 +18,7 @@ Recent search strings use the `eventease-recent-searches` localStorage key. They
 
 ## Screenshot evidence
 
-The `Screenshots/Task3_*.png` captures show a combined city/category/paid/date/price/sort selection, matching search suggestions, and a no-results state at 375px, 768px, and 1280px. The Chennai-only capture is older evidence copied from Task 6. Recent-search selection/removal and individual chip-removal behavior were not separately verified in this browser session.
+`Screenshots/README.md` indexes the fresh `Final_Task3_*.png` captures at 375px, 768px, and 1280px: advanced controls expanded, a matching Marina suggestion, and a no-results query. The earlier `Task3_AdvancedFilters_*.png` set documents the combined active-filter state and remains preserved as previous evidence. The Task 5 QA checklist records the separately performed recent-search persistence, selection, and clear checks. Individual active-filter-chip removal was not separately recorded as tested.
 
 ## Manual verification checklist
 

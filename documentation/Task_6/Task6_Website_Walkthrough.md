@@ -1,71 +1,69 @@
-# EventEase — Website walkthrough
+# EventEase - Website walkthrough
 
-This walkthrough follows the main visitor journey. The catalogue is fictional; bookings, seats, and QR tickets are browser-local samples. The app does not take payment or validate venue entry.
+This walkthrough follows the implemented visitor journey. The catalogue, bookings, seats, and QR tickets are local samples; the app does not take payment or validate venue entry.
 
 ## Start the application
 
-From the project root, run `npm ci`, then `npm run dev`. Open the local address printed by Vite. Resize the browser to 375px, 768px, and 1280px to compare layouts. Earlier screenshots are shown below; they are genuine prior captures, not captures from this documentation update.
+From the project root, run `npm ci`, then `npm run dev`. Open the local address printed by Vite. The final screenshot set includes captures at 375px, 768px, and 1280px. See the [Task 6 screenshot index](Screenshots/README.md) for all states and the retained earlier evidence.
 
 ## 1. Home and navigation
 
-The header links to Discover, Dashboard, and Wishlist and includes the dark/light theme control. On mobile, use the menu button to expand the navigation. The home page continues from the hero to interest selection, recommended/trending/recent event collections, a calendar, and the full event list.
+The header links to Discover, Dashboard, and Wishlist and includes the theme control. On mobile, use the menu button to expand navigation. The homepage continues from the editorial hero through interest selection, recommendation/trending/recent-event collections, the calendar, and event discovery.
 
-![Homepage at 1280px](Screenshots/Homepage_1280px.png)
+![Final homepage at 1280px](Screenshots/Final_Task6_Homepage_1280px.png)
 
-![Full homepage at desktop width](Screenshots/Homepage_1280px_FullPage.png)
-
-![Homepage at 375px](Screenshots/Homepage_375px.png)
-
-![Mobile menu open](Screenshots/Mobile_Menu_Open_375px.png)
+![Final homepage at 375px](Screenshots/Final_Task6_Homepage_375px.png)
 
 ## 2. Personalization and calendar
 
-Choose interest chips to tailor recommendations. Open event details to add that event to recently viewed. Both preferences and recent views persist in this browser when storage is available. In the calendar, use month arrows or Today, select a marked date to see its agenda, and use the keyboard date controls to move through days. These newer states have not yet been captured in this walkthrough; capture browser screenshots before submission if evidence is required.
+Choose interest chips to tailor recommendations. Opening event details records a recently viewed item. Interest preferences and recent views use browser localStorage when available. In the calendar, use month arrows or Today, select a marked date to see its agenda, and use keyboard controls to move through dates.
+
+![Personalized recommendations](Screenshots/Final_Task6_Recommendations_1280px.png)
+
+![Selected-date calendar agenda](Screenshots/Final_Task6_Calendar_1280px.png)
 
 ## 3. Search and filters
 
-Scroll to the event listing. Search by title or other event content and choose an optional suggestion. The search field remembers up to five recent terms. Combine City, Category, Free/Paid, event date bounds, and ticket price bounds; choose a sort order. Remove an individual active filter or choose Clear all. If no event matches, use the empty-state reset action. An existing screenshot shows the Chennai city filter.
+Scroll to event discovery. Search event information and choose a suggestion. Recent search terms can be selected or cleared. Combine city, category, entry type, date bounds, and ticket-price bounds; choose a sort order. Remove active filters or clear all. A no-match query displays an empty state.
 
-![Chennai city filter screenshot](Screenshots/Search_Chennai_Filter_1280px.png)
+![Advanced event discovery controls](Screenshots/Final_Task6_AdvancedFilters_1280px.png)
+
+The Task 3 screenshot folder also contains separate suggestion and empty-state captures at all three viewports.
 
 ## 4. Event details and wishlist
 
-Open an event card to see description, venue, date/time, price, available sample seats, and similar events. Use the heart control to save it, then open Wishlist from the header. Remove saved events with the same control. The saved state is local to this browser profile.
+Open an event card to review its description, venue, date/time, price, locally available seats, and similar events. Use the heart control to save it, then open Wishlist. Favorite state is local to the current browser profile.
 
-![Event details](Screenshots/EventDetails_1280px.png)
+![Event details](Screenshots/Final_Task6_EventDetails_1280px.png)
 
-![Populated wishlist](Screenshots/Wishlist_Populated_1280px.png)
-
-![Empty wishlist](Screenshots/Wishlist_Empty_1280px.png)
+![Populated wishlist](Screenshots/Final_Task6_Wishlist_1280px.png)
 
 ## 5. Sample booking and ticket
 
-Choose Book Now when local seats remain. Enter a name, valid email, exactly ten numeric phone digits, and a whole ticket quantity from one through six. The total updates with quantity. Submit to view a confirmation and booking reference; no payment occurs. Open the digital ticket from confirmation or Dashboard. Its QR contains only the booking reference, is not an admission credential, and can be printed or downloaded as HTML. Dashboard shows local bookings and derived summaries. Existing captures include the form and confirmation; the digital ticket/dashboard/QR and print/download states still need genuine screenshots.
+Choose the booking action while local sample seats remain. The form checks name, email, ten numeric phone digits, and a whole quantity from one through six. A successful submission opens a confirmation and local booking reference. No payment occurs. Open the digital ticket from the confirmation or Dashboard. The QR contains the booking reference only and is not an admission credential. Ticket HTML download and print styling are provided; native Chrome print preview and physical printing remain unverified.
 
-![Booking form](Screenshots/BookingForm_1280px.png)
+![Booking confirmation](Screenshots/Final_Task6_BookingConfirmation_1280px.png)
 
-![Booking confirmation](Screenshots/BookingConfirmation_1280px.png)
+![Sample QR ticket](Screenshots/Final_Task6_QRDigitalTicket_1280px.png)
+
+## 6. Dashboard
+
+Dashboard summaries and charts derive from local bookings and saved events. The page also presents upcoming bookings, ticket links, category insights, recent booking activity, and quick actions.
+
+![Dashboard with sample local bookings](Screenshots/Final_Task6_Dashboard_1280px.png)
 
 ## Routes and local data
 
-- `/` — discovery and event listing
-- `/events/:id` — details
-- `/events/:id/book` — sample booking form
-- `/booking-confirmation/:bookingId` — sample confirmation
-- `/tickets/:bookingId` — sample digital ticket
-- `/wishlist` — saved events
-- `/dashboard` — booking history and derived analytics
+- `/` - discovery and event listing
+- `/events/:id` - event details
+- `/events/:id/book` - sample booking form
+- `/booking-confirmation/:bookingId` - sample confirmation
+- `/tickets/:bookingId` - sample digital ticket
+- `/wishlist` - saved events
+- `/dashboard` - booking history and derived analytics
 
-The catalogue is in `src/data/events.json`. Favorites, bookings, seat overrides, interests, recent searches, recently viewed IDs, and chosen theme are stored in browser localStorage where available. They are not synchronized to a server or another device.
+The catalogue is in `src/data/events.json`. Favorites, bookings, seat overrides, interests, recent searches, recently viewed IDs, and the selected theme are stored in browser localStorage where available. They are not synchronized to a server or another device.
 
-## Current browser screenshots
+## Design and assessment evidence
 
-The new dated captures are organized by assessment task. The feature-state triplets show 375px, 768px, and 1280px widths. Ticket print screenshots use browser print-media emulation; they do not show Chrome's native print-preview dialog.
-
-![Live homepage at 1280px](Screenshots/Task6_Homepage_1280px.png)
-
-![Advanced event filters at 1280px](Screenshots/Task6_Search_AdvancedFilters_1280px.png)
-
-![Dashboard with local sample bookings at 1280px](Screenshots/Task6_Dashboard_1280px.png)
-
-![Sample QR ticket at 1280px](Screenshots/Task6_QRDigitalTicket_1280px.png)
+The [Task 1 final wireframe](../Task_1/Task1_Final_Wireframe.png) documents the implemented desktop homepage, mobile homepage, event discovery controls/results, and dashboard in low-fidelity form. The original concept files are retained in [Task_1/Original_Wireframes](../Task_1/Original_Wireframes/). The final screenshot indexes are in [Tasks 2](../Task_2/Screenshots/README.md), [3](../Task_3/Screenshots/README.md), [4](../Task_4/Screenshots/README.md), [5](../Task_5/Screenshots/README.md), and [6](Screenshots/README.md).

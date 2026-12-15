@@ -1,3 +1,9 @@
-# Task 5 browser evidence
+# Task 5 — final responsive and theme screenshots
 
-The `Task5_*.png` files were captured from the running local app on 15 December 2026 using Chrome 158.0.8127.109. They include homepage viewport captures at 375px, 768px, and 1280px and light/dark theme captures at each width. The older `Homepage_*`, event detail, booking form, and wishlist images are retained historical evidence; see the dated test checklist for the scope of checks actually performed.
+Fresh Chrome 158.0.8127.109 screenshots captured on 15 December 2026 from the current running app. The current homepage and both settled theme states are captured at 375px, 768px, and 1280px.
+
+- `Final_Task5_Homepage_{375,768,1280}px.png`
+- `Final_Task5_Theme_light_{375,768,1280}px.png`
+- `Final_Task5_Theme_dark_{375,768,1280}px.png`
+
+The screenshots show the current premium event photography and homepage without a duplicate search box. Earlier `Task5_*.png` captures and historical `Homepage_*`, event-details, booking-form, and wishlist screenshots are retained unchanged. No screenshots were fabricated.

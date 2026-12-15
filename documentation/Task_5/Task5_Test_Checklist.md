@@ -29,6 +29,10 @@
 
 No application-flow failure was observed in the completed checks. Native Chrome print preview, actual screen-reader speech, physical printing, and the operating-system reduced-motion setting remain unverified.
 
+## Final screenshot refresh - 15 December 2026
+
+A later documentation capture run added 72 genuine screenshots from the current running application at 375px, 768px, and 1280px: Task 2 (9), Task 3 (9), Task 4 (15), Task 5 (9), and Task 6 (30). Their `Final_` filenames and state descriptions are listed in each task's `Screenshots/README.md`. The screenshots show the rendered states; this refresh did not repeat or extend the manual test results above. Existing captures were retained.
+
 ## Browser verification and screenshot capture — 15 December 2026
 
 **Environment:** the local Vite app at `http://127.0.0.1:5173/`, Chrome 158.0.8127.109, headless Chromium controlled through DevTools. Screenshots use device viewports of 375×900, 768×900, and 1280×900 at device scale factor 1. All captures came from the running application. The new files are distributed among Task 2–6 `Screenshots/` folders; task indexes identify the files.
