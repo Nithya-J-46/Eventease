@@ -1,4 +1,4 @@
-const FALLBACK_IMAGE = '/images/event-image-fallback.svg'
+const FALLBACK_IMAGE = `${import.meta.env.BASE_URL}images/event-image-fallback.svg`
 
 export default function EventImage({
   src,
