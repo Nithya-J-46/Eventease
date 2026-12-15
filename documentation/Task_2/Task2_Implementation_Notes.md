@@ -1,37 +1,29 @@
-﻿# Task 2 Implementation Notes
+# Task 2 — Homepage implementation notes
 
-## Components and page structure
+## Current homepage
 
-- `Navbar.jsx` displays the EventEase brand, Events and Wishlist links, and a mobile hamburger menu. The menu button exposes its expanded state and controls the navigation panel.
-- `Hero.jsx` provides the homepage heading, supporting text, Events link, and a decorative CSS illustration.
-- `EventList.jsx` reads the local event JSON, resolves each local image through Vite, and renders one reusable `EventCard.jsx` per event.
-- `EventCard.jsx` displays the event image, title, category, date, city, venue, and price (or Free).
-- `Footer.jsx` provides EventEase branding, a short description, navigation links, and copyright information.
-- `Home.jsx` composes the Navbar, Hero, EventList, and Footer. `App.jsx` renders Home.
+The home route composes `Navbar`, `Hero`, `InterestSelector`, `RecommendedEvents`, `TrendingEvents`, `RecentlyViewedEvents`, `EventCalendar`, `EventList`, and `Footer`. This is a richer implementation than the initial Task 1 wireframe.
 
-## Local event data
+## Navigation and reusable components
 
-`src/data/events.json` contains eight fictional events across Chennai, Coimbatore, Bengaluru, and Hyderabad. Each record includes an ID, title, category, city, venue, date, time, price, available seats, image filename, and descriptive image alt text. Artwork is stored in `src/assets/images/`; EventList maps those filenames to Vite-managed URLs so the image references work in development and production builds.
+- `Navbar.jsx` links to discovery, dashboard, and wishlist; on narrow screens its native button opens the navigation and reports `aria-expanded`/`aria-controls`. It also renders the theme toggle and saved-event count.
+- `Hero.jsx` introduces the service and directs visitors to event discovery.
+- `EventList.jsx` composes the discovery controls and result grid; `SearchFilter.jsx`, `CategoryFilter.jsx`, and `ActiveFilterChips.jsx` provide reusable controls.
+- `EventCard.jsx` presents each event and composes `EventImage.jsx` and `FavoriteButton.jsx`.
+- Collections, recommendations, calendar, interest selection, recent views, and trending events are separate components. `Footer.jsx` is reused across pages.
 
-## Responsive layout
+## Content and photography
 
-The event grid uses CSS Grid in `src/styles/global.css`:
+The eight fictional event records are in `src/data/events.json`; `src/data/events.js` resolves their public image URLs. The homepage uses `public/images/*.webp` event photos, editorial artwork, and local SVG assets. Image fallback handling and descriptive `imageAlt` values are implemented. Credits with known source links are recorded in `../Event_Image_Credits.md`; assets without a verified source are called out there.
 
-- Desktop: three columns above 900px.
-- Tablet: two columns from 601px through 900px.
-- Mobile: one column at 600px and below.
+## Visual and responsive behavior
 
-The page was checked at 1280px, 768px, and 375px widths.
+Global and editorial styling is in `src/styles/global.css` and `src/styles/editorial.css`. The design uses event photography, editorial typography, card treatments, theme-aware colors, subtle decorative backgrounds, scroll reveals, and interaction transitions. The event grid is intended to display one column on mobile, two on tablet, and three on wider screens. The older Task 5 evidence contains homepage captures at 375px, 768px, and 1280px; see `../Task_5/Screenshots/`. Those files document the checked build at the time, not newly captured screenshots of every later addition.
 
-## Accessibility
+## Accessibility details
 
-The page uses semantic header, navigation, main, section, article, and footer elements. Navigation regions have accessible labels. The hamburger is a native button with an accessible name, `aria-expanded`, and `aria-controls`; links and buttons have visible keyboard focus styles. Event artwork has descriptive alt text, and reduced-motion preferences are respected.
+The implementation uses page landmarks, heading relationships, associated form labels, accessible names for icon buttons, visible focus styling, meaningful alternative text, status/error messaging, keyboard-operable controls, and reduced-motion-aware effects/scrolling. The calendar adds grid roles and keyboard navigation. These are source observations; see Task 5 for dated manual/Lighthouse evidence and coverage limits.
 
 ## Screenshot evidence
 
-Capture and save these files manually in `documentation/Task_2/Screenshots/`:
-
-- `Homepage_Desktop.png` — use a 1280px-wide browser viewport and a full-page capture so the navigation, hero, and event cards are visible together.
-- `Homepage_Mobile.png` — use a 375px-wide browser viewport, open the hamburger menu, and use a full-page capture to show the mobile navigation and single-column cards.
-
-To preview the site locally, run `npm run dev` from the project root and open the Vite URL printed in the terminal. No screenshot images are generated by this documentation step.
+`Task_2/Screenshots/` now contains live browser captures of the homepage, personalized recommendations, and calendar at 375px, 768px, and 1280px. Task 5 contains current home and theme captures at the same widths. These are browser evidence; the Task 1 wireframe remains planning material, not a screenshot of the running application.

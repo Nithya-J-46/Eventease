@@ -1,0 +1,3 @@
+# Task 6 walkthrough screenshots
+
+The `Task6_*.png` captures are genuine Chrome screenshots of the running local EventEase app, captured on 15 December 2026 at 375px, 768px, or 1280px as indicated by filename. They include homepage, advanced filter, event details, confirmation, QR ticket, selected calendar agenda, and dashboard states. Some are copies of same-session Task 2–4 captures to support the walkthrough. Print-media images are in `Task_4/Screenshots/`; they show print styling, not the browser's native preview dialog. Earlier `Homepage_*` and other unprefixed images remain from the previous evidence set.

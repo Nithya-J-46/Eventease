@@ -1,54 +1,20 @@
-# AI Usage Log – EventEase
+# AI usage log
 
-## Introduction
+## Purpose and scope
 
-This document transparently records the AI tools used during the development of the EventEase project, including their respective contributions to planning, development, debugging, testing, and documentation.
+This log distinguishes the project history previously recorded by the developer from the AI assistance directly observed during the documentation update on 15 December 2026. The earlier project log described use of ChatGPT and Antigravity IDE during implementation. Original Antigravity prompts and a detailed per-change audit trail were not available in this workspace, so the earlier descriptions below are retained as the developer's prior account, not independently verified session transcripts.
 
-Two AI tools were used:
+## Earlier project usage — developer-recorded account
 
-1. **ChatGPT** – Used for project planning, prompts, requirement analysis, debugging guidance, explanations, and documentation assistance.
-2. **Antigravity IDE** – Used for code generation, implementation, source-code modifications, debugging assistance, and application testing.
+The prior project log states that ChatGPT assisted with planning, requirements, debugging explanations, and documentation, and that Antigravity IDE assisted with setup, code generation/modification, debugging, and testing across Tasks 1–6. It identifies relevant areas as homepage/components, search/filtering, details and booking, testing/accessibility, and documentation. Exact prompts, accepted/rejected suggestions, and a commit-level attribution were not present in the available project files.
 
-## 1. ChatGPT – Contributions
+## This documentation update — directly observed
 
-ChatGPT assisted throughout the project lifecycle.
+| Tool | Prompt/task | Assistance received | What was accepted or changed | How the result was checked |
+|---|---|---|---|---|
+| ChatGPT (Codex) | User requested a complete documentation audit/update based on actual source; specifically asked to preserve six COTPOT tasks, add Task 3/4, update README, testing evidence, AI log, and image credits; run build, Node tests, and lint. | Inspected source, routes, package metadata, contexts, utility tests, current assessment documentation, screenshot inventory, and Git remote; drafted documentation reflecting observed code and explicit evidence limits. | README and Markdown task notes were updated/created. No application source code was changed. Existing test/browser results were not presented as newly run. | Ran `npm.cmd run build`, `node.exe --test`, and `npm.cmd run lint`; results are recorded in Task 5. Reviewed documentation references and asset inventory after edits. |
+| Antigravity IDE | Not used during this documentation-update session. | No assistance received in this session. | No new Antigravity-generated material accepted during this session. The earlier project use remains the developer's recorded account above. | No current-session Antigravity check occurred. |
 
-| Task | Contribution |
-|---|---|
-| Task 1 – Website Planning | Website purpose, requirements analysis, wireframe planning, and documentation guidance. |
-| Task 2 – Homepage Development | Component planning, UI suggestions, responsive design guidance, and implementation prompts. |
-| Task 3 – Search and Filtering | Search logic planning, filter requirements, sorting guidance, and debugging assistance. |
-| Task 4 – Event Details and Booking | Event details requirements, favourites logic, booking validation guidance, and debugging support. |
-| Task 5 – Testing and Optimization | Test planning, responsive testing guidance, accessibility suggestions, and Lighthouse report interpretation. |
-| Task 6 – Final Documentation | Assistance preparing the final report, website walkthrough, README, and AI usage log. |
+## Human review and responsibility
 
-## 2. Antigravity IDE – Contributions
-
-Antigravity IDE was used as the development environment and AI coding assistant.
-
-| Task | Contribution |
-|---|---|
-| Task 1 – Project Setup | Project structure creation and initial React + Vite setup assistance. |
-| Task 2 – Homepage Development | Generated and implemented React components, navigation, event cards, and responsive layouts. |
-| Task 3 – Search and Filtering | Implemented search, city/category/price filters, sorting, result counts, and empty states. |
-| Task 4 – Event Details and Booking | Implemented event details, favourites, localStorage persistence, booking forms, and confirmation pages. |
-| Task 5 – Testing and Improvements | Assisted with code modifications, bug fixes, accessibility improvements, and application verification. |
-| Task 6 – Documentation Support | Assisted with project-related file preparation and development workflow. |
-
-## 3. Human Contribution
-
-The project requirements, feature decisions, design preferences, and final acceptance were directed by the project developer.
-
-The developer reviewed the generated code, checked application behaviour, performed manual browser testing, and verified the final deliverables.
-
-## 4. Scope and Transparency
-
-- ChatGPT was used for planning, prompts, debugging guidance, explanations, and documentation assistance.
-- Antigravity IDE was used for code generation, implementation, modifications, and testing assistance.
-- Both tools contributed to different stages of the development process.
-- AI-generated outputs were reviewed and tested during development.
-- No deployment or production hosting is claimed in this document.
-
-## Conclusion
-
-ChatGPT and Antigravity IDE supported the development of EventEase in complementary ways. ChatGPT primarily assisted with planning, problem-solving, and documentation, while Antigravity IDE supported implementation, code generation, modifications, and testing.
+AI assistance contributed to this documentation update; the resulting text was not written entirely independently. The developer remains responsible for reviewing the descriptions, confirming earlier project-history statements, capturing any missing browser evidence, and ensuring the submitted report and exported files match assessment requirements.

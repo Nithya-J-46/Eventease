@@ -1,5 +1,20 @@
 # Task 5 Change Log
 
+## Live browser evidence — 15 December 2026
+
+- Captured 45 feature-state screenshots from the running Vite app in Chrome 158.0.8127.109 at 375px, 768px, and 1280px; added six additional selected-calendar/dashboard captures and organized five same-session copies for the Task 6 walkthrough.
+- Captured homepage, advanced filters, matching suggestions, empty results, recommendations, calendar, wishlist, event details, empty-form validation, sample booking confirmation, QR ticket, print-media layout, and light/dark themes.
+- Browser assertions and untested areas are listed in `Task5_Test_Checklist.md`. Print-media capture is not evidence of the native Chrome print-preview dialog or a physical print.
+- No application source code or runtime behavior was changed. Three local sample bookings were created in the temporary Chrome test profile for confirmation, ticket, and dashboard evidence.
+
+## Documentation refresh — 15 December 2026
+
+- Audited current routes, components, contexts, utilities, event data, dependencies, tests, existing evidence, and repository remote.
+- Updated the README and Task 1/2/5/6 Markdown records; added Task 3 and Task 4 implementation notes and screenshot evidence folders; added a 2–3-page-length Markdown final report and refreshed the walkthrough, AI usage log, and image credit status.
+- No application source files were modified.
+- Verification for this refresh: production build succeeded; all 9 Node utility tests passed; Oxlint completed with five React Fast Refresh export warnings. See the dated current verification section in `Task5_Test_Checklist.md`.
+- Existing `Task6_Final_Report.docx` and `Task6_Final_Report.pdf` are older exports and were not regenerated; the updated report source is `Task6_Final_Report.md`. Export fresh Word/PDF copies before submitting those formats.
+
 ## Bug 1: Singular seat availability message used the plural form
 
 - **Problem:** When only one seat remained, the booking form displayed “Only 1 seats are currently available.”

@@ -1,77 +1,71 @@
-# EventEase Website Walkthrough
+# EventEase — Website walkthrough
 
-This guide helps a faculty reviewer follow the main EventEase user journey. The screenshots are actual browser captures from Task 5 checks and the current local application. Event information is fictional; bookings are samples and do not take payment.
+This walkthrough follows the main visitor journey. The catalogue is fictional; bookings, seats, and QR tickets are browser-local samples. The app does not take payment or validate venue entry.
 
-## Start the website
+## Start the application
 
-1. Open a terminal in the project root.
-2. Run `npm ci` once to install the locked dependencies.
-3. Run `npm run dev` and open the local URL printed by Vite.
-4. Use the desktop first, then resize the viewport to 768px and 375px.
+From the project root, run `npm ci`, then `npm run dev`. Open the local address printed by Vite. Resize the browser to 375px, 768px, and 1280px to compare layouts. Earlier screenshots are shown below; they are genuine prior captures, not captures from this documentation update.
 
-## 1. Homepage and navigation
+## 1. Home and navigation
 
-The homepage starts with the EventEase header, hero banner, and an Events link. On mobile, open the hamburger button to reveal Events and Wishlist navigation. Full-page images show the layout through the event cards and footer.
+The header links to Discover, Dashboard, and Wishlist and includes the dark/light theme control. On mobile, use the menu button to expand the navigation. The home page continues from the hero to interest selection, recommended/trending/recent event collections, a calendar, and the full event list.
 
-![Desktop homepage at 1280px](Screenshots/Homepage_1280px.png)
+![Homepage at 1280px](Screenshots/Homepage_1280px.png)
 
-![Full desktop homepage with event cards](Screenshots/Homepage_1280px_FullPage.png)
+![Full homepage at desktop width](Screenshots/Homepage_1280px_FullPage.png)
 
-![Mobile homepage at 375px](Screenshots/Homepage_375px.png)
+![Homepage at 375px](Screenshots/Homepage_375px.png)
 
-![Mobile navigation menu open](Screenshots/Mobile_Menu_Open_375px.png)
+![Mobile menu open](Screenshots/Mobile_Menu_Open_375px.png)
 
-![Full mobile homepage with event cards](Screenshots/Homepage_375px_FullPage.png)
+## 2. Personalization and calendar
 
-## 2. Event cards
+Choose interest chips to tailor recommendations. Open event details to add that event to recently viewed. Both preferences and recent views persist in this browser when storage is available. In the calendar, use month arrows or Today, select a marked date to see its agenda, and use the keyboard date controls to move through days. These newer states have not yet been captured in this walkthrough; capture browser screenshots before submission if evidence is required.
 
-Scroll to “Events worth stepping out for.” Each reusable card shows the event image, title, category, date, city, venue, and price or Free label. Select a card to open its details. Use the heart button to save it to Wishlist.
+## 3. Search and filters
 
-The grid displays one column on mobile, two on tablet, and three on desktop. The Task 1 wireframe shows the original low-fidelity desktop and mobile plan.
+Scroll to the event listing. Search by title or other event content and choose an optional suggestion. The search field remembers up to five recent terms. Combine City, Category, Free/Paid, event date bounds, and ticket price bounds; choose a sort order. Remove an individual active filter or choose Clear all. If no event matches, use the empty-state reset action. An existing screenshot shows the Chennai city filter.
 
-![Task 1 desktop and mobile wireframe](Screenshots/Task1_Wireframe.png)
+![Chennai city filter screenshot](Screenshots/Search_Chennai_Filter_1280px.png)
 
-## 3. Search, filters, and sorting
+## 4. Event details and wishlist
 
-Type an event title into Search events to filter immediately. Use City, Category, and Price to narrow the list; combine controls to refine further. Select a Sort by option to order by date or price. The result count updates with the matching events. If no events match, the page shows “No events found” and a Clear All Filters button.
+Open an event card to see description, venue, date/time, price, available sample seats, and similar events. Use the heart control to save it, then open Wishlist from the header. Remove saved events with the same control. The saved state is local to this browser profile.
 
-The screenshot shows the actual Chennai filter result with two event cards.
+![Event details](Screenshots/EventDetails_1280px.png)
 
-![Homepage with Chennai filter selected](Screenshots/Search_Chennai_Filter_1280px.png)
+![Populated wishlist](Screenshots/Wishlist_Populated_1280px.png)
 
-## 4. Event details
+![Empty wishlist](Screenshots/Wishlist_Empty_1280px.png)
 
-Open an event card to review its image, description, category, date, time, city, venue, ticket price, and available seats. Add or remove the event from Wishlist, or choose Book Now. Back to Events returns to the event list.
+## 5. Sample booking and ticket
 
-![Event details page](Screenshots/EventDetails_1280px.png)
+Choose Book Now when local seats remain. Enter a name, valid email, exactly ten numeric phone digits, and a whole ticket quantity from one through six. The total updates with quantity. Submit to view a confirmation and booking reference; no payment occurs. Open the digital ticket from confirmation or Dashboard. Its QR contains only the booking reference, is not an admission credential, and can be printed or downloaded as HTML. Dashboard shows local bookings and derived summaries. Existing captures include the form and confirmation; the digital ticket/dashboard/QR and print/download states still need genuine screenshots.
 
-## 5. Wishlist
+![Booking form](Screenshots/BookingForm_1280px.png)
 
-Select Wishlist in the header to see saved event cards. Use the heart button to remove an event. When no events are saved, the page displays an empty message and an Explore events button.
+![Booking confirmation](Screenshots/BookingConfirmation_1280px.png)
 
-![Populated Wishlist page](Screenshots/Wishlist_Populated_1280px.png)
+## Routes and local data
 
-![Empty Wishlist page](Screenshots/Wishlist_Empty_1280px.png)
+- `/` — discovery and event listing
+- `/events/:id` — details
+- `/events/:id/book` — sample booking form
+- `/booking-confirmation/:bookingId` — sample confirmation
+- `/tickets/:bookingId` — sample digital ticket
+- `/wishlist` — saved events
+- `/dashboard` — booking history and derived analytics
 
-## 6. Booking form
+The catalogue is in `src/data/events.json`. Favorites, bookings, seat overrides, interests, recent searches, recently viewed IDs, and chosen theme are stored in browser localStorage where available. They are not synchronized to a server or another device.
 
-Choose Book Now for an event with seats available. Enter a name, valid email, 10-digit phone number, and whole ticket quantity from 1 to 6. The form checks seat availability and updates the total as quantity changes. Free events have a zero total. No payment details are requested.
+## Current browser screenshots
 
-![Booking form and event summary](Screenshots/BookingForm_1280px.png)
+The new dated captures are organized by assessment task. The feature-state triplets show 375px, 768px, and 1280px widths. Ticket print screenshots use browser print-media emulation; they do not show Chrome's native print-preview dialog.
 
-## 7. Booking confirmation
+![Live homepage at 1280px](Screenshots/Task6_Homepage_1280px.png)
 
-Submit valid sample details to see the confirmation ID, customer and event summary, ticket quantity, and total. Refreshing the confirmation route retains the sample booking in localStorage. The page states that no payment was processed.
+![Advanced event filters at 1280px](Screenshots/Task6_Search_AdvancedFilters_1280px.png)
 
-![Actual sample booking confirmation](Screenshots/BookingConfirmation_1280px.png)
+![Dashboard with local sample bookings at 1280px](Screenshots/Task6_Dashboard_1280px.png)
 
-## 8. Mobile responsiveness
-
-Resize the browser to 375px, 768px, and 1280px. The card grid uses one, two, and three columns respectively, and the navigation becomes a hamburger menu on mobile. Task 5 checks found no horizontal overflow on the homepage, event details, Wishlist, booking form, or confirmation at those widths.
-
-## Implementation notes
-
-- Routes: `/`, `/events/:id`, `/events/:id/book`, `/wishlist`, and `/booking-confirmation/:bookingId`.
-- Event records live in `src/data/events.json`; local SVGs are resolved by Vite.
-- Favourites, sample bookings, and seat overrides use browser localStorage, so they are not shared across devices.
-- The app has no backend, account system, real inventory, payment gateway, or deployed URL.
+![Sample QR ticket at 1280px](Screenshots/Task6_QRDigitalTicket_1280px.png)

@@ -1,36 +1,45 @@
-﻿# EventEase Website Purpose
+# Task 1 — Website purpose, audience, and planning
 
-## Project introduction
+## Project purpose
 
-EventEase is an event discovery and booking website. It helps people find events and follow a clear path from browsing to booking confirmation.
+EventEase is a client-side event discovery and sample booking website. It gathers a small local catalogue into one place so a visitor can compare events, save possibilities, inspect event details, and follow a booking demonstration through to a sample ticket.
 
-## Website purpose
+## Problem and objectives
 
-The website brings event information together so visitors can browse events, search or filter by category, review event details, save events to a wishlist, and see a confirmation after booking.
+People planning an outing need to compare location, date, category, venue, and price. EventEase presents these details together and gives visitors ways to narrow a catalogue. The project objectives are to:
 
-## Target audience
+1. Make event discovery clear through browsing, search, filters, and calendar views.
+2. Present event facts and sample seat availability before the booking form.
+3. Support saved events and simple interest-based discovery.
+4. Demonstrate validation, confirmation, dashboard, and ticket interfaces without representing a real transaction.
+5. Build a reusable, responsive, keyboard-accessible React interface.
 
-EventEase is for people who want to discover and attend events. This includes visitors looking for activities in their area, people planning ahead, and people comparing events before deciding what to book.
+## Intended audience and user activities
 
-## Main pages and sections
+The intended audience is people exploring local leisure, food, culture, wellness, music, and technology events, as well as a faculty reviewer assessing the frontend workflow. The supplied events are fictional examples for four Indian cities.
 
-- **Home:** Navigation, introduction banner, event search, category filters, and a list of event cards.
-- **Event Details:** Information about one selected event and its booking option.
-- **Wishlist:** Events a visitor has saved to review later.
-- **Booking Confirmation:** A summary confirming the selected booking.
+Typical activities:
 
-The Home page is also represented in the accompanying desktop and mobile wireframe.
+1. Browse upcoming, trending, recommended, or recently viewed events.
+2. Search by event information; combine city, category, price, date, and price-range filters; sort results.
+3. Open an event, save it, and compare details.
+4. Submit sample attendee details and quantity, then review the confirmation, dashboard, or sample QR ticket.
 
-## Three main user activities
+## Current page plan
 
-1. Find events by searching or browsing categories.
-2. Open an event to review its details and save it to a wishlist if desired.
-3. Book an event and review the booking confirmation.
+- `/`: hero, interest selector, recommendations, trending and recently viewed collections, interactive calendar, search/filter controls, and full event listing.
+- `/events/:id`: event information, availability, similar events, wishlist, and booking link.
+- `/events/:id/book`: validated sample booking form.
+- `/booking-confirmation/:bookingId`: locally stored booking summary.
+- `/tickets/:bookingId`: sample digital ticket and QR reference with print/download actions.
+- `/wishlist`: saved events and empty state.
+- `/dashboard`: local booking history, upcoming tickets, and computed analytics.
+- Unknown paths: not-found page.
 
-## Technologies used
+## Planning evidence
 
-- **React** for the user interface and reusable page components.
-- **Vite** for local development and production builds.
-- **JavaScript and JSX** for application code.
-- **CSS** for page and global styling.
-- **SVG** for the low-fidelity wireframe in this documentation.
+`Task1_Wireframe.svg`, `Task1_Wireframe.png`, and the supplied PDF show the original low-fidelity desktop/mobile homepage plan. The current homepage has grown beyond that initial plan; the wireframe remains planning evidence, not a complete representation of all current pages and features. The accompanying PDF is an export of this updated purpose document.
+
+## Technology summary
+
+React, React DOM, React Router DOM, Vite, JavaScript/JSX, CSS, and `qrcode.react`. Declared version ranges and project setup are listed in the root README and `package.json`.
