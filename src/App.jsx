@@ -45,9 +45,11 @@ class RouteErrorBoundary extends Component {
 }
 
 export default function App() {
+  const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '')
+
   return (
     <ThemeProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={routerBasename}>
         <AmbientBackground />
         <ScrollReveal />
         <EventStoreProvider>
