@@ -35,6 +35,13 @@ jobs:
       - name: Build site
         run: npm run build
 
+      - name: Verify Pages build output
+        run: |
+          test -f dist/index.html
+          grep -q 'src="/Eventease/assets/.*\.js"' dist/index.html
+          grep -q 'href="/Eventease/favicon.svg"' dist/index.html
+          ! grep -q '/src/main.jsx' dist/index.html
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:
