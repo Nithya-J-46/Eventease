@@ -3,5 +3,5 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/Eventease/',
+  base: '/jrba-frontend-711123104057/',
 })
