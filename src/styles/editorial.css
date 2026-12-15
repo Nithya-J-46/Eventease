@@ -498,6 +498,28 @@
 :root[data-theme='light'] .event-card__arrow { color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 9%, transparent); }
 :root[data-theme='light'] .event-card:hover .event-card__arrow { color: #fff; background: var(--color-primary); }
 :root[data-theme='light'] .event-card__category { color: var(--text-strong); background: #fffef8ed; border-color: #fff; }
+:root[data-theme='dark'] .event-card__category, :root[data-theme='dark'] .event-card__image-date {
+  color: #fff;
+  -webkit-text-fill-color: #fff;
+  background-color: rgba(23, 19, 35, .92);
+  border: 1px solid #ffffff45;
+  border-radius: 3px;
+  opacity: 1;
+  text-shadow: none;
+  backdrop-filter: blur(8px);
+}
+:root[data-theme='dark'] .event-card__image-date { padding: 5px 8px; }
+:root[data-theme='light'] .event-card__category, :root[data-theme='light'] .event-card__image-date {
+  color: #30243f;
+  -webkit-text-fill-color: #30243f;
+  background-color: rgba(255, 255, 255, .96);
+  border-color: #30243f24;
+  border-radius: 3px;
+  opacity: 1;
+  text-shadow: none;
+  backdrop-filter: blur(8px);
+}
+:root[data-theme='light'] .event-card__image-date { padding: 5px 8px; }
 :root[data-theme='light'] .favorite-button { color: var(--text-strong); background: #fffef8ed; border-color: var(--border-control); }
 :root[data-theme='light'] .favorite-button:hover { color: var(--color-primary); background: #fff; border-color: var(--color-primary); }
 :root[data-theme='light'] .favorite-button--saved { color: #fff; background: var(--color-primary); border-color: var(--color-primary); }
