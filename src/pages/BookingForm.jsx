@@ -36,6 +36,7 @@ export default function BookingForm() {
   const event = events.find((item) => item.id === id)
   const [values, setValues] = useState(initialValues)
   const [errors, setErrors] = useState({})
+  const [submitError, setSubmitError] = useState('')
   const inputRefs = useRef({})
   if (!event) return <MissingEvent />
 
@@ -46,10 +47,12 @@ export default function BookingForm() {
     const { name, value } = eventChange.target
     setValues((current) => ({ ...current, [name]: value }))
     setErrors((current) => ({ ...current, [name]: '' }))
+    setSubmitError('')
   }
 
   function handleSubmit(eventSubmit) {
     eventSubmit.preventDefault()
+    setSubmitError('')
     const nextErrors = validate(values, event)
     setErrors(nextErrors)
     const firstInvalidField = Object.keys(nextErrors)[0]
@@ -70,7 +73,10 @@ export default function BookingForm() {
       setErrors((current) => ({ ...current, quantity: `Only ${result.availableSeats} ${seatNoun} currently available.` }))
       return
     }
-    if (result.error) return
+    if (result.error) {
+      setSubmitError('We could not save this booking. Please check the event and try again.')
+      return
+    }
     navigate(`/booking-confirmation/${result.booking.bookingId}`)
   }
 
@@ -105,6 +111,7 @@ export default function BookingForm() {
                 {errors.quantity ? <p className="field-error" id="booking-quantity-error" role="alert">{errors.quantity}</p> : <p className="field-hint" id="booking-quantity-hint">Up to 6 tickets. {event.availableSeats} currently available.</p>}
               </div>
               {event.availableSeats === 0 && <p className="booking-unavailable" role="status">No seats remain for this event, so booking is unavailable.</p>}
+              {submitError && <p className="field-error booking-submit-error" role="alert">{submitError}</p>}
               <button className="button button--primary booking-submit" type="submit" disabled={event.availableSeats === 0}>Confirm sample booking <span aria-hidden="true">↗</span></button>
               <p className="booking-disclaimer">This is a sample booking for assessment purposes. No payment will be collected.</p>
             </form>

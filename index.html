@@ -2,9 +2,32 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (() => {
+        let savedTheme = null
+        try {
+          savedTheme = localStorage.getItem('eventease-theme')
+        } catch {
+          // Continue with the system preference when storage is unavailable.
+        }
+        const theme = savedTheme === 'dark' || savedTheme === 'light'
+          ? savedTheme
+          : (window.matchMedia?.('(prefers-color-scheme: dark)')?.matches ? 'dark' : 'light')
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
+    <style>
+      html { background: #0b0b14; color: #f6f3ff; }
+      html[data-theme="light"] { background: #f7f6fa; color: #241e2f; }
+    </style>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Discover local events in Chennai, Coimbatore, Bengaluru and Hyderabad. Explore event details, save favourites and make sample bookings." />
+    <meta name="description" content="Discover curated local events, save your favourites, and make sample bookings with EventEase." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="EventEase | Discover Events Near You" />
+    <meta property="og:description" content="Discover curated local events, save your favourites, and make sample bookings with EventEase." />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#0b0b14" />
     <title>EventEase | Discover Events Near You</title>
   </head>
   <body>

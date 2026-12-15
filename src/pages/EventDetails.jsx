@@ -1,9 +1,13 @@
+import { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import FavoriteButton from '../components/FavoriteButton.jsx'
 import Footer from '../components/Footer.jsx'
 import Navbar from '../components/Navbar.jsx'
 import { useEventStore } from '../context/EventStoreContext.jsx'
 import { formatEventDate, formatEventTime, formatPrice } from '../utils/formatters.js'
+import SimilarEvents from '../components/SimilarEvents.jsx'
+import { usePersonalization } from '../context/PersonalizationContext.jsx'
+import EventImage from '../components/EventImage.jsx'
 
 function MissingEvent() {
   return <div className="wishlist-page"><Navbar/><main className="wishlist-content"><section className="wishlist-panel"><h1>Event not found</h1><p className="wishlist-message">This event may no longer be available.</p><Link className="button button--primary" to="/#events">Back to Events</Link></section></main><Footer/></div>
@@ -12,7 +16,12 @@ function MissingEvent() {
 export default function EventDetails() {
   const { id } = useParams()
   const { events } = useEventStore()
+  const { recordRecentlyViewed } = usePersonalization()
   const event = events.find((item) => item.id === id)
+  const eventId = event?.id
+  useEffect(() => {
+    if (eventId) recordRecentlyViewed(eventId)
+  }, [eventId, recordRecentlyViewed])
   if (!event) return <MissingEvent />
 
   return (
@@ -21,7 +30,7 @@ export default function EventDetails() {
       <main className="page-container detail-main">
         <Link className="back-link" to="/#events"><span aria-hidden="true">←</span> Back to Events</Link>
         <article className="event-detail" aria-labelledby="event-detail-title">
-          <div className="event-detail__image"><img src={event.image} alt={event.imageAlt}/><span className="event-card__category">{event.category}</span></div>
+          <div className="event-detail__image"><EventImage src={event.image} alt={event.imageAlt} position={event.imagePosition} loading="eager" fetchPriority="high"/><span className="event-card__category">{event.category}</span></div>
           <div className="event-detail__body">
             <p className="eyebrow eyebrow--dark">Event details</p>
             <h1 id="event-detail-title">{event.title}</h1>
@@ -40,6 +49,7 @@ export default function EventDetails() {
             {event.availableSeats === 0 && <p className="seat-notice" role="status">No seats remain for this event.</p>}
           </div>
         </article>
+        <SimilarEvents currentEvent={event} events={events} />
       </main>
       <Footer />
     </div>

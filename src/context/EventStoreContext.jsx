@@ -17,6 +17,13 @@ function readStorage(key, fallback) {
   }
 }
 
+function isStoredBooking(booking) {
+  return Boolean(booking && typeof booking === 'object'
+    && typeof booking.bookingId === 'string' && booking.bookingId.length > 0
+    && typeof booking.eventId === 'string' && eventsData.some((event) => event.id === booking.eventId)
+    && Number.isInteger(booking.quantity) && booking.quantity > 0)
+}
+
 function writeStorage(key, value) {
   try {
     window.localStorage.setItem(key, JSON.stringify(value))
@@ -41,7 +48,7 @@ export function EventStoreProvider({ children }) {
   })
   const [bookings, setBookings] = useState(() => {
     const saved = readStorage(STORAGE_KEYS.bookings, [])
-    return Array.isArray(saved) ? saved : []
+    return Array.isArray(saved) ? saved.filter(isStoredBooking) : []
   })
 
   const events = useMemo(() => eventsData.map((event) => ({

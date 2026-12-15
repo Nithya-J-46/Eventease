@@ -11,7 +11,7 @@ function MissingConfirmation() {
 export default function BookingConfirmation() {
   const { bookingId } = useParams()
   const { bookings, events } = useEventStore()
-  const booking = bookings.find((item) => item.bookingId === bookingId)
+  const booking = (Array.isArray(bookings) ? bookings : []).find((item) => item && item.bookingId === bookingId)
   const event = booking ? events.find((item) => item.id === booking.eventId) : null
   if (!booking || !event) return <MissingConfirmation />
 
@@ -39,7 +39,7 @@ export default function BookingConfirmation() {
             </dl>
           </div>
 
-          <div className="confirmation-actions"><Link className="button button--secondary" to="/">Back to Home</Link><Link className="button button--primary" to="/#events">View Events <span aria-hidden="true">↗</span></Link></div>
+          <div className="confirmation-actions"><Link className="button button--secondary" to="/">Back to Home</Link><Link className="button button--primary" to={`/tickets/${booking.bookingId}`}>Open Digital Ticket <span aria-hidden="true">↗</span></Link></div>
         </section>
       </main>
       <Footer />
