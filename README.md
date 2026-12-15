@@ -1,87 +1,139 @@
-# EventEase
+# EventEase – Event Discovery and Booking Website
 
-EventEase is a responsive React website for discovering fictional local events, saving favourites, and completing a sample booking flow. It was built for the COTPOT Frontend Developer Assessment Tasks 1–6.
+EventEase is a responsive event discovery and booking website built using React and Vite. It helps users explore events, search and filter listings, save favourite events, view event details, and complete sample bookings.
 
 ## Features
 
-- Eight fictional events across Chennai, Coimbatore, Bengaluru, and Hyderabad.
-- Responsive homepage with event cards and mobile navigation.
-- Live event-title search, city/category/free-or-paid filters, sorting, result count, and empty state.
-- Event details with description, venue, date, time, price, and available seats.
-- Persistent Wishlist with add/remove controls.
-- Booking form with validation, seat checks, and live total.
-- Sample booking confirmation with a generated ID.
-- Responsive layouts checked at 375px, 768px, and 1280px.
+- **Event Discovery:** Browse events with reusable event cards.
+- **Search:** Find events by title.
+- **Filters:** Filter events by city, category, and price.
+- **Sorting:** Sort events by date and ticket price.
+- **Event Details:** View event descriptions, venues, dates, prices, and available seats.
+- **Wishlist:** Save and remove favourite events.
+- **Booking:** Book tickets using a validated booking form.
+- **Booking Confirmation:** View booking details and confirmation ID.
+- **Responsive Design:** Supports desktop, tablet, and mobile screens.
 
-## Technology stack
+## Technology Stack
 
-- React and React DOM
-- Vite
-- React Router
-- JavaScript and JSX
-- CSS
-- Local JSON event data and local SVG images
-- Browser localStorage for favourites, sample bookings, and seat overrides
+| Technology | Purpose |
+|---|---|
+| React | Frontend development |
+| Vite | Development server and build tool |
+| JavaScript (JSX) | Application logic |
+| CSS | Styling and responsive design |
+| React Router | Page navigation |
+| Browser localStorage | Wishlist and sample booking persistence |
 
-## Run locally
+## Project Structure
 
-Requirements: Node.js and npm.
+```text
+EventEase/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── context/
+│   ├── data/
+│   ├── pages/
+│   ├── styles/
+│   ├── utils/
+│   ├── App.jsx
+│   └── main.jsx
+├── documentation/
+│   ├── Task_1/
+│   ├── Task_2/
+│   ├── Task_5/
+│   └── Task_6/
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
+
+## Installation and Setup
+
+### Prerequisites
+- Node.js
+- npm
+- Git
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Nithya-J-46/Eventease.git
+```
+
+### 2. Navigate to the project
+
+```bash
+cd Eventease
+```
+
+### 3. Install dependencies
 
 ```bash
 npm ci
+```
+
+### 4. Start the development server
+
+```bash
 npm run dev
 ```
 
-Open the local URL printed by Vite. To create and preview a production build:
+Open the local URL displayed in your terminal.
+
+## Production Build
+
+To generate the production build:
 
 ```bash
 npm run build
-npm run preview
 ```
 
-## Project structure
+The production-ready files are generated inside the `dist/` directory.
 
-```text
-src/
-├── assets/              # Hero asset and local event illustrations
-├── components/          # Navbar, Hero, cards, filters, and Footer
-├── context/             # Shared favourites, seat, and booking state
-├── data/                # events.json and Vite image URL resolver
-├── pages/               # Home, details, Wishlist, booking, confirmation
-├── styles/              # Global styles and responsive rules
-├── utils/               # Date, time, and price formatting
-├── App.jsx               # Router routes and shared provider
-└── main.jsx              # React entry point
+## Testing
 
-documentation/
-├── Task_1/               # Website purpose and wireframe exports
-├── Task_2/               # Implementation notes and screenshot folder
-├── Task_5/               # Checklist, change log, Lighthouse report, evidence
-└── Task_6/               # Final report, walkthrough, AI log, evidence
-```
+The application was checked for:
 
-## Important implementation details
+- Search, filtering, and sorting functionality.
+- Wishlist persistence.
+- Booking form validation.
+- Ticket quantity and seat availability.
+- Booking confirmation persistence.
+- Responsive layouts at 375px, 768px, and 1280px.
+- Production build verification.
 
-- Routes: `/`, `/events/:id`, `/events/:id/book`, `/wishlist`, and `/booking-confirmation/:bookingId`.
-- Event records are maintained in `src/data/events.json`; `src/data/events.js` resolves local SVG paths for Vite.
-- Search, filtering, and sorting run locally; sorting uses a copy of the original array.
-- Favourite IDs, sample bookings, and seat overrides are stored in localStorage.
-- The booking flow is for assessment demonstration only; it does not process payment or call a booking service.
+### Lighthouse Results
 
-## Current limitations
+| Category | Score |
+|---|---:|
+| Performance | 96 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+| SEO | 100 |
 
-- Events and descriptions are fictional local data.
-- There is no backend, account system, real inventory synchronization, or cross-device persistence.
-- Sample bookings exist only in the current browser's localStorage and are not real reservations.
-- No deployment URL is listed because the project has not been deployed.
+## Project Limitations
+
+- Event information is fictional sample data.
+- Bookings are stored locally in the browser.
+- No backend or user authentication is implemented.
+- No real payment gateway is integrated.
+- Booking information is not synchronized across devices.
 
 ## Documentation
 
-- [Task 1 purpose](documentation/Task_1/Task1_Website_Purpose.md)
-- [Task 2 implementation notes](documentation/Task_2/Task2_Implementation_Notes.md)
-- [Task 5 test checklist](documentation/Task_5/Task5_Test_Checklist.md)
-- [Task 5 change log](documentation/Task_5/Task5_Change_Log.md)
-- [Task 5 Lighthouse report](documentation/Task_5/Task5_Lighthouse_Report.md)
-- [Task 6 final report](documentation/Task_6/Task6_Final_Report.pdf)
-- [Task 6 walkthrough](documentation/Task_6/Task6_Website_Walkthrough.md)
-- [AI usage log](documentation/Task_6/AI_USAGE_LOG.md)
+The `documentation/` directory contains project planning, wireframes, implementation notes, testing reports, screenshots, and the final walkthrough.
+
+## Author
+
+**Nithya J.**
+
+GitHub: [Nithya-J-46](https://github.com/Nithya-J-46)
+
+---
+
+*EventEase – Discover Events. Save Favourites. Book Experiences.*
